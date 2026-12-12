@@ -1,0 +1,1366 @@
+{
+  "info": {
+    "_postman_id": "18c0f3cb-62b8-4d8b-92ec-dc386d1d5157",
+    "name": "TypeScript",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "57218956"
+  },
+  "item": [
+    {
+      "name": "users",
+      "item": [
+        {
+          "name": "signup",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"fName\":\"Mohand\",\r\n    \"lName\":\"Mohamed\",\r\n    \"email\":\"mohandelgn88889@gmail.com\",\r\n    \"password\":\"2552004mM\",\r\n    \"cPassword\":\"2552004mM\",\r\n    \"age\":25,\r\n    \"gender\":\"male\",\r\n    \"phone\":\"01229886251\",\r\n    \"bio\":\"Hello every one \",\r\n    \"friends\":[\"6b15170b7e4add95d4b3dd7b\"]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{local_url}}/auth/signup",
+              "host": [
+                "{{local_url}}"
+              ],
+              "path": [
+                "auth",
+                "signup"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "signin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let response=pm.response.json();",
+                  "pm.environment.set(\"access_token\",response.tokens.access_token)",
+                  "pm.environment.set(\"refresh_token\",response.tokens.refresh_token)"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\":\"pubgmobile88889@gmail.com\",\r\n    \"password\":\"2552004mM\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{local_url}}/auth/signin",
+              "host": [
+                "{{local_url}}"
+              ],
+              "path": [
+                "auth",
+                "signin"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "confirmEmail",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\":\"mohandelgn88889@gmail.com\",\r\n    \"otp\":\"6947\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{local_url}}/auth/confirmEmail",
+              "host": [
+                "{{local_url}}"
+              ],
+              "path": [
+                "auth",
+                "confirmEmail"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "refreshToken",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "authorization",
+                "value": "{{json_web_token_1chr}}"
+              }
+            ],
+            "url": {
+              "raw": "{{local_url}}/auth/refresh-token",
+              "host": [
+                "{{local_url}}"
+              ],
+              "path": [
+                "auth",
+                "refresh-token"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "fPassword",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\":\"pubgmobile388889@gmail.com\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{local_url}}/auth/forget-password",
+              "host": [
+                "{{local_url}}"
+              ],
+              "path": [
+                "auth",
+                "forget-password"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "restPassword",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\":\"pubgmobile388889@gmail.com\",\r\n    \"code\":\"6356\",\r\n    \"password\":\"2552004mMm\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{local_url}}/auth/rest-password",
+              "host": [
+                "{{local_url}}"
+              ],
+              "path": [
+                "auth",
+                "rest-password"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getProfile",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "token",
+                "value": "{{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{local_url}}/auth/profile",
+              "host": [
+                "{{local_url}}"
+              ],
+              "path": [
+                "auth",
+                "profile"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getUserById",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{local_url}}/auth/6af8767c78e293e8b0ac4ae3",
+              "host": [
+                "{{local_url}}"
+              ],
+              "path": [
+                "auth",
+                "6af8767c78e293e8b0ac4ae3"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "follow",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "token",
+                "value": "{{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{local_url}}/auth/6af61aa4d616ff909985c93d/follow",
+              "host": [
+                "{{local_url}}"
+              ],
+              "path": [
+                "auth",
+                "6af61aa4d616ff909985c93d",
+                "follow"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "unfollow",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "token",
+                "value": "{{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{local_url}}/auth/6af61aa4d616ff909985c93d/follow",
+              "host": [
+                "{{local_url}}"
+              ],
+              "path": [
+                "auth",
+                "6af61aa4d616ff909985c93d",
+                "follow"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "search",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "token",
+                "value": "{{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{local_url}}/auth/search?q=moh&page=1&limit=10",
+              "host": [
+                "{{local_url}}"
+              ],
+              "path": [
+                "auth",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "moh"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "suggest",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "token",
+                "value": "{{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{local_url}}/auth/suggest?limit=10",
+              "host": [
+                "{{local_url}}"
+              ],
+              "path": [
+                "auth",
+                "suggest"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "changePrivacy",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "token",
+                "value": "{{access_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"isPrivate\":true\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{local_url}}/auth/privacy",
+              "host": [
+                "{{local_url}}"
+              ],
+              "path": [
+                "auth",
+                "privacy"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "posts",
+      "item": [
+        {
+          "name": "create",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "token",
+                "value": "{{access_token}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "content",
+                  "value": "notification",
+                  "type": "text"
+                },
+                {
+                  "key": "allowComment",
+                  "value": "allow",
+                  "type": "text"
+                },
+                {
+                  "key": "attachments",
+                  "type": "file",
+                  "src": [
+                    "/D:/Hn/3.png",
+                    "/D:/Hn/4.png"
+                  ]
+                },
+                {
+                  "key": "tags[0]",
+                  "value": "6b14177effb695fb1d3a73d8",
+                  "type": "text",
+                  "disabled": true
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{local_url}}/posts/",
+              "host": [
+                "{{local_url}}"
+              ],
+              "path": [
+                "posts",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "update",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "token",
+                "value": "{{access_token}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "content",
+                  "value": "Seyam is gay",
+                  "type": "text"
+                },
+                {
+                  "key": "allowComment",
+                  "value": "",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "availability",
+                  "value": "",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "tags[0]",
+                  "value": "6b15170b7e4add95d4b3dd7b",
+                  "type": "text"
+                },
+                {
+                  "key": "removeTags[0]",
+                  "value": "6b14177effb695fb1d3a73d8",
+                  "type": "text"
+                },
+                {
+                  "key": "removeFiles[0]",
+                  "value": "social_media_app/user/6af61aa4d616ff909985c93d/posts/93e6767a-d2f3-4533-bc08-a84077389d55/f3f6a405-ab6c-4f19-aed8-80d08e552db3___3.png",
+                  "type": "text"
+                },
+                {
+                  "key": "attachments",
+                  "type": "file",
+                  "src": [
+                    "/D:/Hn/5.png"
+                  ]
+                },
+                {
+                  "key": "removeFiles[1]",
+                  "value": "",
+                  "type": "text",
+                  "disabled": true
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{local_url}}/posts/6b141935348456ea86dace59",
+              "host": [
+                "{{local_url}}"
+              ],
+              "path": [
+                "posts",
+                "6b141935348456ea86dace59"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "update",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "token",
+                    "value": "{{access_token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "content",
+                      "value": "Seyam is gay",
+                      "type": "text"
+                    },
+                    {
+                      "key": "allowComment",
+                      "value": "",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "availability",
+                      "value": "",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "tags[0]",
+                      "value": "6b15170b7e4add95d4b3dd7b",
+                      "type": "text"
+                    },
+                    {
+                      "key": "removeTags[0]",
+                      "value": "6b14177effb695fb1d3a73d8",
+                      "type": "text"
+                    },
+                    {
+                      "key": "removeFiles[0]",
+                      "value": "social_media_app/user/6af61aa4d616ff909985c93d/posts/93e6767a-d2f3-4533-bc08-a84077389d55/f3f6a405-ab6c-4f19-aed8-80d08e552db3___3.png",
+                      "type": "text"
+                    },
+                    {
+                      "key": "attachments",
+                      "type": "file",
+                      "src": [
+                        "/D:/Hn/5.png"
+                      ]
+                    },
+                    {
+                      "key": "removeFiles[1]",
+                      "value": "",
+                      "type": "text",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{local_url}}/posts/6b141935348456ea86dace59",
+                  "host": [
+                    "{{local_url}}"
+                  ],
+                  "path": [
+                    "posts",
+                    "6b141935348456ea86dace59"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Security-Policy",
+                  "value": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests"
+                },
+                {
+                  "key": "Cross-Origin-Opener-Policy",
+                  "value": "same-origin"
+                },
+                {
+                  "key": "Cross-Origin-Resource-Policy",
+                  "value": "same-origin"
+                },
+                {
+                  "key": "Origin-Agent-Cluster",
+                  "value": "?1"
+                },
+                {
+                  "key": "Referrer-Policy",
+                  "value": "no-referrer"
+                },
+                {
+                  "key": "Strict-Transport-Security",
+                  "value": "max-age=31536000; includeSubDomains"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                },
+                {
+                  "key": "X-DNS-Prefetch-Control",
+                  "value": "off"
+                },
+                {
+                  "key": "X-Download-Options",
+                  "value": "noopen"
+                },
+                {
+                  "key": "X-Frame-Options",
+                  "value": "SAMEORIGIN"
+                },
+                {
+                  "key": "X-Permitted-Cross-Domain-Policies",
+                  "value": "none"
+                },
+                {
+                  "key": "X-XSS-Protection",
+                  "value": "0"
+                },
+                {
+                  "key": "X-RateLimit-Limit",
+                  "value": "20"
+                },
+                {
+                  "key": "X-RateLimit-Remaining",
+                  "value": "19"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 06 Dec 2026 08:10:10 GMT"
+                },
+                {
+                  "key": "X-RateLimit-Reset",
+                  "value": "1796544911"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "643"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"283-iSmRVXjR975xqT3Qd9F6huOUxRM\""
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"done\",\n  \"data\": {\n    \"_id\": \"6b141935348456ea86dace59\",\n    \"content\": \"Seyam is gay\",\n    \"attachments\": [\n      \"social_media_app/user/6af61aa4d616ff909985c93d/posts/93e6767a-d2f3-4533-bc08-a84077389d55/617127a6-2e25-4d8f-8513-bcd92bc5de5b___4.png\",\n      \"social_media_app/user/6af61aa4d616ff909985c93d/posts/93e6767a-d2f3-4533-bc08-a84077389d55/5409e704-5125-4029-bfea-6b166820c2c3___5.png\"\n    ],\n    \"folderId\": \"93e6767a-d2f3-4533-bc08-a84077389d55\",\n    \"createBy\": \"6af61aa4d616ff909985c93d\",\n    \"tags\": [\n      \"6b15170b7e4add95d4b3dd7b\"\n    ],\n    \"likes\": [],\n    \"allowComment\": \"allow\",\n    \"availability\": \"global\",\n    \"createdAt\": \"2026-12-05T14:01:25.542Z\",\n    \"updatedAt\": \"2026-12-06T08:10:11.912Z\",\n    \"__v\": 1\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "get",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "token",
+                "value": "{{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{local_url}}/posts?page=1",
+              "host": [
+                "{{local_url}}"
+              ],
+              "path": [
+                "posts"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "like&unlike",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "token",
+                "value": "{{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{local_url}}/posts/6b1546b286ab4e29cdc4a0f3/like",
+              "host": [
+                "{{local_url}}"
+              ],
+              "path": [
+                "posts",
+                "6b1546b286ab4e29cdc4a0f3",
+                "like"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "comments",
+      "item": [
+        {
+          "name": "create",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "token",
+                "value": "{{access_token}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "content",
+                  "value": "Hello",
+                  "type": "text"
+                },
+                {
+                  "key": "tags[0]",
+                  "value": "",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "tags[1]",
+                  "value": "",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "attachments",
+                  "type": "file",
+                  "src": [
+                    "/D:/Hn/2.png"
+                  ]
+                },
+                {
+                  "key": "postId",
+                  "value": "6b1d21ee05d043cc5ed918c1",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{local_url}}/comments/",
+              "host": [
+                "{{local_url}}"
+              ],
+              "path": [
+                "comments",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Reply",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "token",
+                "value": "{{access_token}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "content",
+                  "value": "reply test",
+                  "type": "text"
+                },
+                {
+                  "key": "tags[0]",
+                  "value": "",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "tags[1]",
+                  "value": "",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "attachments",
+                  "value": "",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "postId",
+                  "value": "6b1d21ee05d043cc5ed918c1",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{local_url}}/comments/6b1d58cc125d93c70db028f8/reply",
+              "host": [
+                "{{local_url}}"
+              ],
+              "path": [
+                "comments",
+                "6b1d58cc125d93c70db028f8",
+                "reply"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "update",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "token",
+                "value": "{{access_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"content\": \"Updated\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{local_url}}/comments/6b1d58cc125d93c70db028f8",
+              "host": [
+                "{{local_url}}"
+              ],
+              "path": [
+                "comments",
+                "6b1d58cc125d93c70db028f8"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "delete",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "token",
+                "value": "{{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{local_url}}/comments/6b1d58cc125d93c70db028f8",
+              "host": [
+                "{{local_url}}"
+              ],
+              "path": [
+                "comments",
+                "6b1d58cc125d93c70db028f8"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "delete",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "token",
+                    "value": "{{access_token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{local_url}}/comments/6b1d58cc125d93c70db028f8",
+                  "host": [
+                    "{{local_url}}"
+                  ],
+                  "path": [
+                    "comments",
+                    "6b1d58cc125d93c70db028f8"
+                  ]
+                }
+              },
+              "status": "Internal Server Error",
+              "code": 500,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Security-Policy",
+                  "value": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests"
+                },
+                {
+                  "key": "Cross-Origin-Opener-Policy",
+                  "value": "same-origin"
+                },
+                {
+                  "key": "Cross-Origin-Resource-Policy",
+                  "value": "same-origin"
+                },
+                {
+                  "key": "Origin-Agent-Cluster",
+                  "value": "?1"
+                },
+                {
+                  "key": "Referrer-Policy",
+                  "value": "no-referrer"
+                },
+                {
+                  "key": "Strict-Transport-Security",
+                  "value": "max-age=31536000; includeSubDomains"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                },
+                {
+                  "key": "X-DNS-Prefetch-Control",
+                  "value": "off"
+                },
+                {
+                  "key": "X-Download-Options",
+                  "value": "noopen"
+                },
+                {
+                  "key": "X-Frame-Options",
+                  "value": "SAMEORIGIN"
+                },
+                {
+                  "key": "X-Permitted-Cross-Domain-Policies",
+                  "value": "none"
+                },
+                {
+                  "key": "X-XSS-Protection",
+                  "value": "0"
+                },
+                {
+                  "key": "X-RateLimit-Limit",
+                  "value": "20"
+                },
+                {
+                  "key": "X-RateLimit-Remaining",
+                  "value": "16"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sat, 12 Dec 2026 14:45:30 GMT"
+                },
+                {
+                  "key": "X-RateLimit-Reset",
+                  "value": "1797086852"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "399"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"18f-u1TpGhC8NDeQMA+8/+3c88Izsqk\""
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"you are not allowed to delete this comment\",\n  \"stack\": \"Error: you are not allowed to delete this comment\\n    at file:///C:/Users/Lenovo/Desktop/ts/dist/modules/comments/comment.service.js:193:19\\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\\n    at async file:///C:/Users/Lenovo/Desktop/ts/dist/common/utils/successResponse.js:3:70\",\n  \"statusCode\": 500\n}"
+            },
+            {
+              "name": "delete",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "token",
+                    "value": "{{access_token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{local_url}}/comments/6b1d58cc125d93c70db028f8",
+                  "host": [
+                    "{{local_url}}"
+                  ],
+                  "path": [
+                    "comments",
+                    "6b1d58cc125d93c70db028f8"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Security-Policy",
+                  "value": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests"
+                },
+                {
+                  "key": "Cross-Origin-Opener-Policy",
+                  "value": "same-origin"
+                },
+                {
+                  "key": "Cross-Origin-Resource-Policy",
+                  "value": "same-origin"
+                },
+                {
+                  "key": "Origin-Agent-Cluster",
+                  "value": "?1"
+                },
+                {
+                  "key": "Referrer-Policy",
+                  "value": "no-referrer"
+                },
+                {
+                  "key": "Strict-Transport-Security",
+                  "value": "max-age=31536000; includeSubDomains"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                },
+                {
+                  "key": "X-DNS-Prefetch-Control",
+                  "value": "off"
+                },
+                {
+                  "key": "X-Download-Options",
+                  "value": "noopen"
+                },
+                {
+                  "key": "X-Frame-Options",
+                  "value": "SAMEORIGIN"
+                },
+                {
+                  "key": "X-Permitted-Cross-Domain-Policies",
+                  "value": "none"
+                },
+                {
+                  "key": "X-XSS-Protection",
+                  "value": "0"
+                },
+                {
+                  "key": "X-RateLimit-Limit",
+                  "value": "20"
+                },
+                {
+                  "key": "X-RateLimit-Remaining",
+                  "value": "13"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sat, 12 Dec 2026 14:47:07 GMT"
+                },
+                {
+                  "key": "X-RateLimit-Reset",
+                  "value": "1797086852"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "55"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"37-bNhYrAY+fDQ1TKK9GItK5fl7y08\""
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"done\",\n  \"data\": {\n    \"message\": \"comment deleted\"\n  }\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "notification",
+      "item": [
+        {
+          "name": "get notifications",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "token",
+                "value": "{{access_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{local_url}}/notifications",
+              "host": [
+                "{{local_url}}"
+              ],
+              "path": [
+                "notifications"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "mark read",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "token",
+                "value": "{{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{local_url}}/notifications/6b1d58cc125d93c70db028f9/read",
+              "host": [
+                "{{local_url}}"
+              ],
+              "path": [
+                "notifications",
+                "6b1d58cc125d93c70db028f9",
+                "read"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "delete",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "token",
+                "value": "{{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{local_url}}/notifications/6b1d58cc125d93c70db028f9",
+              "host": [
+                "{{local_url}}"
+              ],
+              "path": [
+                "notifications",
+                "6b1d58cc125d93c70db028f9"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "upload-url",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "attachment",
+            "value": "",
+            "disabled": true
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"fileName\":\"1.png\",\r\n    \"ContentType\":\"png\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{local_url}}/auth/upload-url",
+          "host": [
+            "{{local_url}}"
+          ],
+          "path": [
+            "auth",
+            "upload-url"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "https://aws-mohand255-308374654904-eu-north-1-an.s3.eu-north-1.amazonaws.com/social_media_app/attachment/bea0286a-33a2-4",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "file",
+          "file": {
+            "src": "/D:/Hn/1.png"
+          }
+        },
+        "url": {
+          "raw": "https://aws-mohand255-308374654904-eu-north-1-an.s3.eu-north-1.amazonaws.com/social_media_app/attachment/bea0286a-33a2-492c-9856-043a407e2f71__1.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=AKIAUPTEPZ64GPIM7JG7%2F20261130%2Feu-north-1%2Fs3%2Faws4_request&X-Amz-Date=20261130T190613Z&X-Amz-Expires=300&X-Amz-Signature=1eda7c3a158c2c68305684e258e9d7b4c18a3c080c953a9cc99123c1f2aadfe1&X-Amz-SignedHeaders=host&x-amz-checksum-crc32=AAAAAA%3D%3D&x-amz-sdk-checksum-algorithm=CRC32&x-id=PutObject",
+          "protocol": "https",
+          "host": [
+            "aws-mohand255-308374654904-eu-north-1-an",
+            "s3",
+            "eu-north-1",
+            "amazonaws",
+            "com"
+          ],
+          "path": [
+            "social_media_app",
+            "attachment",
+            "bea0286a-33a2-492c-9856-043a407e2f71__1.png"
+          ],
+          "query": [
+            {
+              "key": "X-Amz-Algorithm",
+              "value": "AWS4-HMAC-SHA256"
+            },
+            {
+              "key": "X-Amz-Content-Sha256",
+              "value": "UNSIGNED-PAYLOAD"
+            },
+            {
+              "key": "X-Amz-Credential",
+              "value": "AKIAUPTEPZ64GPIM7JG7%2F20261130%2Feu-north-1%2Fs3%2Faws4_request"
+            },
+            {
+              "key": "X-Amz-Date",
+              "value": "20261130T190613Z"
+            },
+            {
+              "key": "X-Amz-Expires",
+              "value": "300"
+            },
+            {
+              "key": "X-Amz-Signature",
+              "value": "1eda7c3a158c2c68305684e258e9d7b4c18a3c080c953a9cc99123c1f2aadfe1"
+            },
+            {
+              "key": "X-Amz-SignedHeaders",
+              "value": "host"
+            },
+            {
+              "key": "x-amz-checksum-crc32",
+              "value": "AAAAAA%3D%3D"
+            },
+            {
+              "key": "x-amz-sdk-checksum-algorithm",
+              "value": "CRC32"
+            },
+            {
+              "key": "x-id",
+              "value": "PutObject"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "token",
+            "value": "{{json_web_token_1ajx}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"fileName\":\"3.png\",\r\n    \"ContentType\":\"png\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{local_url}}/auth/test",
+          "host": [
+            "{{local_url}}"
+          ],
+          "path": [
+            "auth",
+            "test"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "json_web_token_1chr",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0p0u",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_1ajx",
+      "secret": true
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+
+dist
+node_mudules
+src/config/*
+!src/config/config.service.js

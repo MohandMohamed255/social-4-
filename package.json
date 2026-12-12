@@ -1,0 +1,45 @@
+{
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1169.0",
+    "@aws-sdk/lib-storage": "^3.1169.0",
+    "@aws-sdk/s3-request-presigner": "^3.1171.0",
+    "bcrypt": "^6.0.0",
+    "concurrently": "^10.0.7",
+    "cors": "^2.8.6",
+    "cross-env": "^10.1.0",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.3",
+    "firebase-admin": "^14.5.1",
+    "graphql": "^17.1.0",
+    "graphql-http": "^1.23.1",
+    "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.11.4",
+    "multer": "^2.5.0",
+    "nodemailer": "^10.5.0",
+    "nodemon": "^3.1.14",
+    "redis": "^6.3.1",
+    "zod": "^4.6.7"
+  },
+  "name": "ts",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "devDependencies": {
+    "@types/bcrypt": "^6.0.0",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/multer": "^2.3.0",
+    "@types/nodemailer": "^8.0.2"
+  },
+  "scripts": {
+    "start": "concurrently \"tsc --watch\" \"node dist/index.js\"",
+    "dev": "concurrently \"tsc --watch\" \"cross-env NODE_ENV=development nodemon dist/index.js\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module"
+}
